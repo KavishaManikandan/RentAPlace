@@ -1,0 +1,70 @@
+<div class="container mt-4" *ngIf="property">
+  <div class="row">
+    
+    <div class="col-md-6">
+      <div class="card shadow-sm">
+        <div *ngIf="images.length > 0" id="carousel-{{property.propertyId}}" class="carousel slide" data-bs-ride="carousel">
+          <div class="carousel-inner">
+            <div class="carousel-item" *ngFor="let img of images; let i = index" [class.active]="i === 0">
+              <img [src]="img" class="d-block w-100" alt="Property Image" style="height: 200px; object-fit: cover;">
+            </div>
+          </div>
+          <button class="carousel-control-prev" type="button" [attr.data-bs-target]="'#carousel-' + property.propertyId" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+          </button>
+          <button class="carousel-control-next" type="button" [attr.data-bs-target]="'#carousel-' + property.propertyId" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+          </button>
+        </div>
+        <div class="card-body">
+          <h4 class="card-title text-brown">{{ property.title }}</h4>
+          <p class="card-text">
+            <strong>Location:</strong> {{ property.location }} <br>
+            <strong>Type:</strong> {{ property.propertyType }} <br>
+            <strong>Features:</strong> {{ property.features }} <br>
+            <strong>Rating:</strong> ⭐ {{ property.rating }} <br>
+            <strong>Price/Night:</strong> ₹ {{ property.pricePerNight }}
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="card shadow-sm p-4">
+        <h4 class="mb-3 text-brown">Book Your Stay</h4>
+        <form (ngSubmit)="onBook()">
+          <div class="mb-3">
+            <label class="form-label text-brown">Check-In</label>
+            <input type="date" class="form-control" [(ngModel)]="reservation.checkIn" name="checkIn" required>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label text-brown">Check-Out</label>
+            <input type="date" class="form-control" [(ngModel)]="reservation.checkOut" name="checkOut" required>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label text-brown">Guests</label>
+            <input type="number" class="form-control" [(ngModel)]="reservation.guests" name="guests" min="1" required>
+          </div>
+
+          <h5 *ngIf="propertyReserved" class="text-danger">
+            <i>Sorry! Property is not available for these days :(</i>
+          </h5>
+
+         
+          <button type="submit" class="btn btn-brown w-100">
+            Confirm Booking
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<app-chat-widget [propertyId]="property.propertyId" [otherUserId]="property.ownerId"></app-chat-widget>
+
+<div *ngIf="!property" class="text-center mt-5">
+  <div class="spinner-border text-brown"></div>
+  <p class="text-brown">Loading property details...</p>
+</div>

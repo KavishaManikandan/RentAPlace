@@ -1,0 +1,53 @@
+.chat-icon {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  font-size: 60px;  
+  background: linear-gradient(135deg, #000, #333);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  cursor: pointer;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.25));
+  transition: transform 0.3s ease-in-out;
+  z-index: 1050;
+}
+
+.chat-icon:hover {
+  transform: scale(1.15);
+  background: linear-gradient(135deg, #111, #555);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.chat-window {
+  position: fixed;
+  bottom: 90px;
+  right: 20px;
+  width: 360px;
+  max-height: 520px;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  z-index: 1051;
+}
+
+.chat-window .card-header {
+  background-color: #000 !important; 
+  color: #fff !important;           
+}
+
+
+.chat-window .card-header .btn {
+  background-color: #865446; 
+  border: none;
+  border-radius: 6px;
+  color: #fff;
+  font-weight: 600;
+  padding: 0 8px;
+  transition: 0.3s;
+}
+
+.chat-window .card-header .btn:hover {
+  background-color: #976658;
+}

@@ -1,0 +1,30 @@
+/* Brown Button */
+.btn-login {
+  background: #6d4c41; /* warm brown */
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: 0.3s;
+  color: #fff;
+}
+
+.btn-login:hover {
+  background: #5d4037; /* darker brown */
+}
+
+/* Input Focus */
+.form-control:focus {
+  border-color: #6d4c41;
+  box-shadow: 0 0 6px rgba(109, 76, 65, 0.4);
+}
+
+/* Link Style */
+.text-login {
+  color: #6d4c41;
+  text-decoration: none;
+}
+
+.text-login:hover {
+  text-decoration: underline;
+}

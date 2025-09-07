@@ -1,0 +1,29 @@
+
+.btn-register {
+  background: #6d4c41; 
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: 0.3s;
+  color: #fff;
+}
+
+.btn-register:hover {
+  background: #5d4037; 
+}
+
+.form-control:focus {
+  border-color: #6d4c41;
+  box-shadow: 0 0 6px rgba(109, 76, 65, 0.4);
+}
+
+
+.text-brown {
+  color: #6d4c41;
+  text-decoration: none;
+}
+
+.text-brown:hover {
+  text-decoration: underline;
+}

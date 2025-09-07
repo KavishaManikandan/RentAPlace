@@ -1,0 +1,59 @@
+<div class="container mt-4">
+  <h3>My Bookings</h3>
+
+  <div *ngIf="bookings.length > 0; else noBookings">
+    <table class="table table-bordered">
+      <thead>
+        <tr>
+          <th>Property</th>
+          <th>User</th>
+          <th>Check-In</th>
+          <th>Check-Out</th>
+          <th>Guests</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let booking of bookings">
+          <td>{{ booking.property?.title }}</td>
+          <td>{{ booking.user?.fullName }}</td>
+          <td>{{ booking.checkIn | date }}</td>
+          <td>{{ booking.checkOut | date }}</td>
+          <td>{{ booking.guests }}</td>
+          <td>
+            <span
+              class="badge"
+              [ngClass]="{
+                'bg-warning': booking.status === 'Pending',
+                'bg-success': booking.status === 'Confirmed'
+              }"
+              >{{ booking.status }}</span
+            >
+          </td>
+          <td>
+            <button
+              class="btn btn-success btn-sm me-2"
+              (click)="confirmBooking(booking.reservationId)"
+              *ngIf="booking.status === 'Pending'"
+            >
+              Confirm
+            </button>
+            <button
+              class="btn btn-danger btn-sm"
+              (click)="deleteBooking(booking.reservationId)"
+            >
+              Delete
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <ng-template #noBookings>
+    <p class="text-muted">No bookings found.</p>
+  </ng-template>
+</div>
+
+

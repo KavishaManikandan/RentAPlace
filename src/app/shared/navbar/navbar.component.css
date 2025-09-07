@@ -1,0 +1,44 @@
+.navbar .btn {
+  background: #865446;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  color: #fff;
+}
+.navbar .btn:hover {
+  background: #976658;
+}
+.navbar {
+  background-color: #000 !important; 
+}
+
+.navbar .navbar-brand {
+  color: #fff; 
+}
+
+
+.navbar .nav-link {
+  color: #fff; 
+  transition: 0.3s;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+  color: #d2b48c; 
+}
+
+.navbar .navbar-toggler-icon {
+  filter: invert(1); 
+
+}
+.navbar .btn {
+  background: #865446; 
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.navbar .btn:hover {
+  background: #976658;
+}

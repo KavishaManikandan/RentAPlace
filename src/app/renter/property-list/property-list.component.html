@@ -1,0 +1,44 @@
+ <div class="container mt-4">
+
+  <!-- Search & Filter Form -->
+  <form (ngSubmit)="onSearch()" class="row g-3 shadow-sm p-3 bg-light rounded">
+    
+    <div class="col-md-3">
+      <label class="form-label text-brown">Location</label>
+      <input type="text" class="form-control" [(ngModel)]="filters.location" name="location">
+    </div>
+
+    <div class="col-md-3">
+      <label class="form-label text-brown">Property Type</label>
+      <select class="form-select" [(ngModel)]="filters.propertyType" name="propertyType">
+        <option value="">Any</option>
+        <option value="Villa">Villa</option>
+        <option value="Apartment">Apartment</option>
+        <option value="Cabin">Cabin</option>
+        <option value="Haveli">Haveli</option>
+      </select>
+    </div>
+
+    <div class="col-md-3">
+      <label class="form-label text-brown">Features</label>
+      <input type="text" class="form-control" [(ngModel)]="filters.features" name="features" placeholder="Pool, Garden">
+    </div>
+
+    <div class="col-md-3 d-flex align-items-end">
+      <button class="btn btn-brown w-100" type="submit">Search</button>
+    </div>
+  </form>
+
+  <hr>
+
+  <!-- Properties List -->
+  <div class="row mt-4" *ngIf="properties.length!==0">
+    <div class="col-md-4" *ngFor="let property of properties">
+      <app-property-card [property]="property"></app-property-card>
+    </div>
+  </div>
+
+  <h3 *ngIf="properties.length===0" class="text-brown"><i>Oops! No property Found.</i></h3>
+
+</div>
+

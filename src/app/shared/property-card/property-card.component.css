@@ -1,0 +1,12 @@
+.card .btn {
+  background: #865446;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  color: #fff;
+  transition: 0.3s;
+}
+
+.card .btn:hover {
+  background: #976658;
+}

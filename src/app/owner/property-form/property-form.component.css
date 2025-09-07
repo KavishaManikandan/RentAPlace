@@ -1,0 +1,17 @@
+
+.text-brown {
+  color: #453029;
+}
+
+.btn-brown {
+  background: #6d4c41;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  color: #fff;
+  transition: 0.3s;
+}
+
+.btn-brown:hover {
+  background: #5d4037;
+}
